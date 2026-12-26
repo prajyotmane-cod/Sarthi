@@ -125,7 +125,7 @@ def ask_llm(command):
 Convert the user's request into ONE JSON object with these keys:
 "action": one of {sorted(ALLOWED_ACTIONS)}
 "target": app name (only for open_app/close_app), or search/song text, or "" if not needed
-"reply": a short friendly reply in Hinglish for the user (used mainly for the "chat" action)
+"reply": a short friendly reply in the SAME language the user spoke (English, Hindi, Marathi, or Hinglish). Match their language exactly.
 Return only the JSON, no other text.
 
 User said: {command}"""
