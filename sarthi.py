@@ -92,7 +92,6 @@ def speak(text):
 # ---------- Voice input ----------
 recognizer = sr.Recognizer()
 
-
 def listen():
     try:
         with sr.Microphone() as source:
@@ -101,14 +100,16 @@ def listen():
             audio = recognizer.listen(source, timeout=5, phrase_time_limit=10)
     except sr.WaitTimeoutError:
         return ""
-    try:
-        return recognizer.recognize_google(audio, language="en-IN").lower()
-    except sr.UnknownValueError:
-        return ""
-    except sr.RequestError:
-        speak("Internet connection check karo.")
-        return ""
 
+    for lang in ("en-IN", "hi-IN", "mr-IN"):
+        try:
+            return recognizer.recognize_google(audio, language=lang).lower()
+        except sr.UnknownValueError:
+            continue
+        except sr.RequestError:
+            speak("Internet connection check karo.")
+            return ""
+    return ""
 
 # ---------- Gemini (LLM) ----------
 def load_api_key():
